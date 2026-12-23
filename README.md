@@ -1,24 +1,31 @@
-# Claude Certified Architect – Foundations study templates
+# Claude learning workspace
 
-Reusable prompts for studying with Claude. These are not official exam materials
-and do not guarantee exam coverage or results.
+A template repository for preparing for Claude Certified Architect –
+Foundations and practicing Claude development.
 
-## How to use
+## Start here
 
-1. Choose a template below and copy it into Claude.
-2. Replace the `[bracketed fields]` with your own details and any relevant
-   excerpts or links to current documentation.
-3. Continue the conversation with your answers and follow-up questions. Check
-   important claims against Anthropic's current documentation and exam guide.
+- [`CLAUDE.md`](CLAUDE.md) defines repository-wide Claude Code guidance.
+- [`.claude/skills/`](.claude/skills/) contains reusable Claude Code study skills.
+- [`templates/`](templates/) contains conversational study prompt templates.
+- [`exercises/python/`](exercises/python/) contains Claude API and Agent SDK
+  learning tasks.
+
+## Claude Code skills
+
+| Skill | Use it for |
+| --- | --- |
+| [`architect-study`](.claude/skills/architect-study/SKILL.md) | Structured preparation and scenario-based review |
+| [`sdk-lab`](.claude/skills/sdk-lab/SKILL.md) | Guided implementation and debugging of SDK exercises |
+
+## Prompt templates
 
 | Template | Use it to |
 | --- | --- |
 | [Study plan](templates/study-plan.md) | Build a schedule around your time and experience |
-| [Topic deep dive](templates/topic-deep-dive.md) | Learn a concept and its architectural tradeoffs |
+| [Topic deep dive](templates/topic-deep-dive.md) | Learn a concept and architectural tradeoffs |
 | [Practice questions](templates/practice-questions.md) | Practice with original scenario-based questions |
 | [Answer review](templates/answer-review.md) | Diagnose mistakes and plan what to revisit |
 
-Topics to explore include agentic architecture and orchestration, tool design
-and MCP, Claude Code workflows, prompt engineering and structured output, and
-context management and reliability. Adapt these to the current exam guide.
-Do not paste confidential information or actual exam questions into prompts.
+These materials are not official exam content. Do not paste confidential
+information or real exam questions into prompts or source files.
