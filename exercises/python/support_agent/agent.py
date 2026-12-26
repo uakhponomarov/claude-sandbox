@@ -26,14 +26,27 @@ class LookupGate:
 
     async def record(self, event, tool_use_id, context) -> dict:
         """PostToolUse hook for LOOKUP. It runs only after a successful call."""
-        # TODO 1: remember event["tool_input"]["order_id"] and return {}.
-        raise NotImplementedError("Lab 6")
+        # TODO 1: remember event["tool_input"]["order_id"] and return {}. | DONE
+        self.seen.add(event["tool_input"]["order_id"])
+        return {}
 
     async def check(self, event, tool_use_id, context) -> dict:
         """PreToolUse hook for REFUND."""
-        # TODO 2: return {} if the order was seen. Otherwise return the same
+        # TODO 2: return {} if the order was seen. Otherwise return the same | DONE
         #         "deny" JSON shape you used in Lab 5, with a useful reason.
-        raise NotImplementedError("Lab 6")
+        order_id = event["tool_input"]["order_id"]
+        if order_id in self.seen:
+            return {}
+        return {
+            "hookSpecificOutput": {
+                "hookEventName": "PreToolUse",
+                "permissionDecision": "deny",
+                "permissionDecisionReason": (
+                    f"Order {order_id} has not been looked up. Call lookup_order "
+                    "for it first, then retry the refund."
+                ),
+            }
+        }
 
 
 def build_options() -> ClaudeAgentOptions:
