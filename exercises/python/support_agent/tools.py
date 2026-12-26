@@ -134,8 +134,21 @@ HANDLERS = {
 
 def run_tool(name: str, args: dict) -> tuple[str, bool]:
     """Run a tool and return (JSON text for the model, is_error). Never raise."""
-    # TODO 5: unknown tool name            -> category "validation", is_error True
-    # TODO 6: ToolFailure                  -> its payload, is_error True
-    # TODO 7: wrong arguments (TypeError)  -> category "validation", is_error True
-    # TODO 8: success                      -> json.dumps(result), False
-    raise NotImplementedError("Lab 1")
+    # TODO 5: unknown tool name            -> category "validation", is_error True | DONE
+    # TODO 6: ToolFailure                  -> its payload, is_error True | DONE
+    # TODO 7: wrong arguments (TypeError)  -> category "validation", is_error True | DONE
+    # TODO 8: success                      -> json.dumps(result), False | DONE
+    handler = HANDLERS.get(name)
+    if handler is None:
+        failure = ToolFailure(
+            "validation", f"Unknown tool {name}. Use one of: {', '.join(HANDLERS)}."
+        )
+        return json.dumps(failure.payload), True
+    try:
+        result = handler(**args)
+    except ToolFailure as failure:
+        return json.dumps(failure.payload), True
+    except TypeError as error:
+        failure = ToolFailure("validation", f"Wrong arguments for {name}: {error}")
+        return json.dumps(failure.payload), True
+    return json.dumps(result), False
