@@ -56,6 +56,24 @@ TOOLS = [
             "additionalProperties": False,
         },
     },
+    {
+        "name": "process_refund",
+        "description": (
+            "Process a refund for an order by order_id and amount. "
+            "Use it when you have an order ID and the refund amount. "
+            "Make sure to look up the order first using lookup_order. "
+            "Do not use it for customer questions; use get_customer for those."
+        ),
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "order_id": {"type": "string", "description": "Order ID, e.g. A100"},
+                "amount": {"type": "number", "description": "Refund amount"}
+            },
+            "required": ["order_id", "amount"],
+            "additionalProperties": False,
+        },
+    },
     # TODO 1: add lookup_order (order_id: string). | DONE
     # TODO 2: add process_refund (order_id: string, amount: number).
     #         Say in its description that the order must be looked up first.
