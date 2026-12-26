@@ -14,6 +14,18 @@ come from third-party sites. **Check them against the official exam guide**, lin
 Needs Python 3.10+ and [Claude Code](https://code.claude.com/docs/en/setup), logged in
 with your subscription.
 
+Windows (PowerShell):
+
+```powershell
+py -m venv .venv
+```
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+macOS or Linux:
+
 ```bash
 python3 -m venv .venv
 ```
@@ -22,11 +34,13 @@ python3 -m venv .venv
 source .venv/bin/activate
 ```
 
+Then, on any system:
+
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-On Windows, activate with `.venv\Scripts\activate`. Always start `claude` from the
+Always start `claude` from the
 activated environment: the MCP server and the hook both run `python`.
 
 Leave `ANTHROPIC_API_KEY` unset, because Claude Code would use it instead of your
@@ -108,7 +122,8 @@ your own check.
 3. TODO 3-5: call, check `stop_reason`, then parse.
 4. TODO 6: retry with the exact problem, a limited number of times.
 
-**Try it live (subscription):**
+**Try it live (subscription).** On Windows run this in Git Bash, because PowerShell can
+change the quotes in the JSON:
 
 ```bash
 claude -p "Extract the ticket: 'Order A100 arrived broken, refund me'" --output-format json --json-schema '{"type":"object","properties":{"intent":{"type":"string","enum":["refund","order_status","other"]},"order_id":{"type":["string","null"]}},"required":["intent","order_id"],"additionalProperties":false}'
