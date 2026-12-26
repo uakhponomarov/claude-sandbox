@@ -1,5 +1,8 @@
 # Python SDK learning tasks
 
+The main path is [`support_agent/`](support_agent/), described in
+[`PLAN.md`](../../PLAN.md). The three files below are optional warm-ups.
+
 These exercises teach practical Claude API and Agent SDK concepts. Use one
 account and API key only for live smoke tests.
 

@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m pytest *)",
+      "mcp__support__get_customer",
+      "mcp__support__lookup_order"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__support__process_refund",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/refund_guard.py"]
+          }
+        ]
+      }
+    ]
+  }
+}
