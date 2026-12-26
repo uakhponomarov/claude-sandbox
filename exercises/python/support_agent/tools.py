@@ -11,7 +11,11 @@ class ToolFailure(Exception):
     def __init__(self, category: str, message: str, retryable: bool = False):
         super().__init__(message)
         # category is one of: validation, not_found, business, transient
-        self.payload = {"category": category, "message": message, "retryable": retryable}
+        self.payload = {
+            "category": category,
+            "message": message,
+            "retryable": retryable,
+        }
 
 
 # Worked example: the description says what the tool returns, when to use it,
@@ -27,9 +31,28 @@ TOOLS = [
         "input_schema": {
             "type": "object",
             "properties": {
-                "email": {"type": "string", "description": "Email, e.g. ana@example.com"}
+                "email": {
+                    "type": "string",
+                    "description": "Email, e.g. ana@example.com",
+                }
             },
             "required": ["email"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "lookup_order",
+        "description": (
+            "Find an order by order_id and return customer_id, status and total. "
+            "Use it when you have an order ID. "
+            "Do not use it for customer questions; use get_customer for those."
+        ),
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "order_id": {"type": "string", "description": "Order ID, e.g. A100"}
+            },
+            "required": ["order_id"],
             "additionalProperties": False,
         },
     },
@@ -42,7 +65,9 @@ TOOLS = [
 def get_customer(email: str) -> dict:
     customer = CUSTOMERS.get(email.strip().lower())
     if customer is None:
-        raise ToolFailure("not_found", f"No customer with email {email}. Ask for another email.")
+        raise ToolFailure(
+            "not_found", f"No customer with email {email}. Ask for another email."
+        )
     return customer
 
 
