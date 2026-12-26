@@ -1,0 +1,75 @@
+"""Lab 1: tool contracts and structured errors."""
+
+import json
+
+from support_agent.data import CUSTOMERS, ORDERS, REFUND_LIMIT
+
+
+class ToolFailure(Exception):
+    """An expected failure that the model should read and react to."""
+
+    def __init__(self, category: str, message: str, retryable: bool = False):
+        super().__init__(message)
+        # category is one of: validation, not_found, business, transient
+        self.payload = {"category": category, "message": message, "retryable": retryable}
+
+
+# Worked example: the description says what the tool returns, when to use it,
+# and when to use another tool instead. That is how Claude chooses.
+TOOLS = [
+    {
+        "name": "get_customer",
+        "description": (
+            "Find a customer by email and return customer_id, name and tier. "
+            "Use it when you have an email address. "
+            "Do not use it for order questions; use lookup_order for those."
+        ),
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "email": {"type": "string", "description": "Email, e.g. ana@example.com"}
+            },
+            "required": ["email"],
+            "additionalProperties": False,
+        },
+    },
+    # TODO 1: add lookup_order (order_id: string).
+    # TODO 2: add process_refund (order_id: string, amount: number).
+    #         Say in its description that the order must be looked up first.
+]
+
+
+def get_customer(email: str) -> dict:
+    customer = CUSTOMERS.get(email.strip().lower())
+    if customer is None:
+        raise ToolFailure("not_found", f"No customer with email {email}. Ask for another email.")
+    return customer
+
+
+def lookup_order(order_id: str) -> dict:
+    # TODO 3: return the order, or raise ToolFailure("not_found", ...).
+    raise NotImplementedError("Lab 1")
+
+
+def process_refund(order_id: str, amount: float) -> dict:
+    # TODO 4: return {"order_id", "refunded", "status": "refunded"}. Raise ToolFailure:
+    #   - "validation" if amount <= 0 or amount > the order total
+    #   - "business"   if the order is not "delivered"
+    #   - "business"   if amount > REFUND_LIMIT (tell the model to escalate)
+    raise NotImplementedError("Lab 1")
+
+
+HANDLERS = {
+    "get_customer": get_customer,
+    "lookup_order": lookup_order,
+    "process_refund": process_refund,
+}
+
+
+def run_tool(name: str, args: dict) -> tuple[str, bool]:
+    """Run a tool and return (JSON text for the model, is_error). Never raise."""
+    # TODO 5: unknown tool name            -> category "validation", is_error True
+    # TODO 6: ToolFailure                  -> its payload, is_error True
+    # TODO 7: wrong arguments (TypeError)  -> category "validation", is_error True
+    # TODO 8: success                      -> json.dumps(result), False
+    raise NotImplementedError("Lab 1")

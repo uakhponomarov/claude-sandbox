@@ -31,3 +31,6 @@ output, and context management and reliability.
 - Start in TODO sections; do not replace exercise instructions silently.
 - Add or run tests that exercise behavior without making live API calls.
 - Mark network-dependent smoke tests separately from offline unit tests.
+- The numbered labs live in `exercises/python/support_agent/`; `PLAN.md` defines them.
+- Run offline tests with `python -m pytest`. Unfinished labs fail by design.
+- Run live tests only when asked: `python -m pytest -m live` uses the subscription.
