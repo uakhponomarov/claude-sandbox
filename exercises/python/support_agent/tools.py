@@ -56,7 +56,7 @@ TOOLS = [
             "additionalProperties": False,
         },
     },
-    # TODO 1: add lookup_order (order_id: string).
+    # TODO 1: add lookup_order (order_id: string). | DONE
     # TODO 2: add process_refund (order_id: string, amount: number).
     #         Say in its description that the order must be looked up first.
 ]
