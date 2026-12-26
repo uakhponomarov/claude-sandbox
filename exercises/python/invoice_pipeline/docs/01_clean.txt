@@ -1,0 +1,9 @@
+INVOICE INV-1001
+Vendor: Nordic Paper AS
+Date: 2026-11-03
+Currency: EUR
+
+Copy paper, 10 boxes    200.00
+Envelopes, 5 packs       50.00
+VAT                      50.00
+TOTAL                   300.00

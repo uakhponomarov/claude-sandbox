@@ -1,0 +1,6 @@
+{
+  "01_clean": {"document_type": "invoice", "vendor": "Nordic Paper AS", "invoice_number": "INV-1001", "date": "2026-11-03", "currency": "EUR", "tax": 50.0, "stated_total": 300.0},
+  "02_email": {"document_type": "invoice", "vendor": "Baker & Sons", "invoice_number": "BS/77", "date": "2026-12-05", "currency": "GBP", "tax": 0.0, "stated_total": 150.0},
+  "03_missing": {"document_type": "receipt", "vendor": "City Taxi", "invoice_number": null, "date": null, "currency": "unclear", "tax": null, "stated_total": 45.0},
+  "04_wrong_total": {"document_type": "invoice", "vendor": "Delta Cloud Inc.", "invoice_number": "2026-88", "date": "2026-10-31", "currency": "USD", "tax": 20.0, "stated_total": 550.0}
+}

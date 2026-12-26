@@ -1,0 +1,9 @@
+INVOICE No. 2026-88
+Vendor: Delta Cloud Inc.
+Date: 2026-10-31
+Currency: USD
+
+Hosting, October    400.00
+Support              80.00
+Tax                  20.00
+Amount due          550.00
