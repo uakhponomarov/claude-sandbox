@@ -4,10 +4,79 @@ You build a single customer support agent. Each lab adds one part and practices
 one or more exam domains. The code has numbered TODOs, and the tests tell you when
 you are done.
 
-Reported domain weights: agentic architecture 27%, Claude Code 20%, prompting and
-structured output 20%, tool design and MCP 18%, context and reliability 15%. These
-come from third-party sites. **Check them against the official exam guide**, linked from
+Domain weights: agentic architecture 27%, Claude Code 20%, prompting and structured
+output 20%, tool design and MCP 18%, context and reliability 15%. Checked against the
+official [Exam Guide v1.2](https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161298/Claude_Certified_Architect_-_Foundations_Exam_Guide_v1.2.pdf)
+(December 2026), linked from
 [Anthropic's exam page](https://anthropic.skilljar.com/claude-certified-architect-foundations-access-request).
+
+Format: 60 scenario-based multiple-choice questions, 120 minutes, pass mark 720 of 1,000.
+Each exam uses 4 of 6 scenarios.
+
+## 12-hour schedule
+
+The exam tests judgment, so only part of the labs is coded. The times are limits: when a
+block ends, read the solution and move on. "Gaps" are the topics in the next section.
+
+| Day 1 (8 h) | Work |
+| --- | --- |
+| 0:00-0:45 | The guide's 12 sample questions, to find weak spots |
+| 0:45-2:15 | Code Lab 1 |
+| 2:15-3:15 | Code Lab 2 |
+| 3:15-4:45 | Code Lab 6 TODO 1-2, then agentic architecture gaps |
+| 4:45-6:45 | Code the Lab 5 hook, then Claude Code gaps |
+| 6:45-8:00 | Read through Lab 4, then tools and MCP gaps |
+
+| Day 2 (4 h) | Work |
+| --- | --- |
+| 0:00-1:15 | Read through Lab 3, then prompting gaps |
+| 1:15-2:00 | Lab 7 exam questions, then context gaps |
+| 2:00-3:15 | Timed mixed questions across the 6 official scenarios |
+| 3:15-4:00 | Review mistakes only |
+
+## Exam topics the labs miss or only touch
+
+Numbers are the guide's task statements.
+
+**Agentic architecture**
+- [ ] 1.3 Several subagent calls in one reply run in parallel. Pass findings in the prompt.
+- [ ] 1.4 Handoff to a human: customer id, root cause, amount, recommended action.
+- [ ] 1.5 `PostToolUse` hooks that normalize tool results before Claude reads them.
+- [ ] 1.6 Prompt chaining for predictable steps, dynamic decomposition for open-ended work.
+- [ ] 1.7 `--resume`, `fork_session`, and when a fresh session with a summary is safer.
+
+**Claude Code**
+- [ ] 3.1 `CLAUDE.md` levels (user, project, directory), `@import`, `/memory`.
+- [ ] 3.1 Preference: `CLAUDE.md`. Prohibition: permission rule. Must always run: hook.
+- [ ] 3.2 `.claude/commands/` or `~/.claude/commands/`; `context: fork` in skills.
+- [ ] 3.4 Plan mode or direct execution; the Explore subagent for noisy discovery.
+- [ ] 3.5 Input/output examples, tests first, the interview pattern.
+- [ ] 3.6 CI: `-p`, `--output-format json`, `--json-schema`, `--max-turns`,
+  `--max-budget-usd`, `--append-system-prompt`, `REVIEW.md`.
+
+**Tools and MCP**
+- [ ] 2.2 Transient, validation, business and permission errors; failure or empty result.
+- [ ] 2.3 `tool_choice`: `auto`, `any`, or one forced tool.
+- [ ] 2.4 Existing community servers for standard integrations, custom ones for team needs.
+- [ ] 2.5 Grep for content, Glob for paths; Read plus Write when Edit has no unique match.
+
+**Prompting and structured output**
+- [ ] 4.1 Explicit criteria for what to report and skip, not "be conservative".
+- [ ] 4.2 2-4 few-shot examples for ambiguous cases.
+- [ ] 4.3 Structured output through `tool_use`; enums with "other" plus a detail field.
+- [ ] 4.5 Message Batches: 50% cheaper, up to 24 hours, `custom_id`, not for blocking work.
+- [ ] 4.6 Review in an independent instance; per-file passes, then a cross-file pass.
+
+**Context and reliability**
+- [ ] 5.1 "Lost in the middle": put key findings first, under clear headings.
+- [ ] 5.2 Several matching customers: ask for another identifier, do not guess.
+- [ ] 5.4 Scratchpad files, state manifests for crash recovery, `/compact`.
+- [ ] 5.5 Accuracy per document type and field, stratified sampling, calibrated confidence.
+- [ ] 5.6 Publication dates, so old and new figures do not look like a conflict.
+
+**Where the labs and the guide differ**
+- The guide calls the subagent tool `Task`; Lab 6 uses `Agent`.
+- The guide focuses on `tool_use` for structured output; Lab 3 uses `output_config`.
 
 ## Setup (once)
 
